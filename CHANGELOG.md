@@ -1,5 +1,14 @@
 # Changelog
 
+## Next version (not released yet)
+
+### Fixed
+
+- Clearing the search keeps the pane selection, as in Facets: the selected item stays selected
+  and is scrolled to the top of the pane. With *Run on single click* and a *Send to selection
+  playlist* action, the selection playlist is filled again with every track of that selection.
+  Contributed by MathieuLalonde (#15)
+
 ## 1.4.2 (2026-12-26)
 
 ### Fixed
