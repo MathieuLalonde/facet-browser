@@ -2,6 +2,11 @@
 
 ## Next version (not released yet)
 
+### Changed
+
+- When an item has no cover, album art panes show foobar2000's stub image, as the album art
+  viewer does.
+
 ### Fixed
 
 - Clearing the search keeps the pane selection, as in Facets: the selected item stays selected
