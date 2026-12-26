@@ -284,12 +284,14 @@ namespace fb {
 	static HBITMAP decodeScaled(IWICImagingFactory* wic, const void* data, size_t size, int box);
 
 	static album_art_data::ptr queryArt(const metadb_handle_list& tracks, const GUID& id, abort_callback& abort) {
+		album_art_data::ptr data;
 		try {
 			auto inst = album_art_manager_v2::get()->open(tracks, pfc::list_single_ref_t<GUID>(id), abort);
-			auto data = inst->query(id, abort);
-			if (data.is_valid()) return data;
-		} catch (...) {}
-		return nullptr;
+			data = inst->query(id, abort);
+		} catch (exception_album_art_not_found const&) {
+			// no picture of this type
+		}
+		return data;
 	}
 
 	static album_art_data::ptr queryStub(const GUID& id, abort_callback& abort) {
