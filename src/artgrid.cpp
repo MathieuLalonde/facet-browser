@@ -292,11 +292,14 @@ namespace fb {
 	}
 
 	static album_art_data::ptr queryArt(const metadb_handle_ptr& track, const GUID& id, abort_callback& abort) {
+		album_art_data::ptr data;
 		try {
 			auto inst = album_art_manager_v2::get()->open(pfc::list_single_ref_t<metadb_handle_ptr>(track), pfc::list_single_ref_t<GUID>(id), abort);
-			auto data = inst->query(id, abort);
-			if (data.is_valid()) return data;
-		} catch (...) {}
+			data = inst->query(id, abort);
+		} catch (exception_album_art_not_found const&) {
+			// no picture of this type
+		}
+		if (data.is_valid()) return data;
 		return queryStub(id, abort);
 	}
 
